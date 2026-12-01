@@ -12,11 +12,13 @@
   <meta property="og:title" content="ALVORA® Y3 Cream — Reveal Your Natural Glow" />
   <meta property="og:description" content="Avocado Brightening &amp; Pigmentation Cream (25 gm) with Avocado Extract &amp; Vitamin E. Suitable for all skin types. Available at Ashoka Pharmacy. Order enquiries on WhatsApp." />
   <meta property="og:type" content="product" />
-  <meta property="og:image" content="hero.jpg" />
+  <meta property="og:image" content="social.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ALVORA® Y3 Cream — Reveal Your Natural Glow" />
   <meta name="twitter:description" content="Crafted by Nature. Perfected by Science. Avocado Brightening &amp; Pigmentation Cream (25 gm). Available at Ashoka Pharmacy. Order enquiries on WhatsApp." />
-  <meta name="twitter:image" content="hero.jpg" />
+  <meta name="twitter:image" content="social.jpg" />
 
   <!-- Google Fonts: Cormorant Garamond & Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +41,8 @@
     "image": [
       "hero.jpg",
       "jar.jpg",
-      "box.jpg"
+      "hand.jpg",
+      "texture.jpg"
     ],
     "weight": {
       "@type": "QuantitativeValue",
@@ -901,7 +904,28 @@
     }
 
     .ingredient-panel__body {
-      margin-top: 3rem;
+      margin-top: 2rem;
+    }
+
+    .ingredient-panel__media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      margin-top: 1.5rem;
+      border: 1px solid var(--gold-hairline);
+      overflow: hidden;
+      background: #0B0D0A;
+    }
+
+    .ingredient-panel__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s var(--ease-luxury);
+    }
+
+    .ingredient-panel:hover .ingredient-panel__media img {
+      transform: scale(1.03);
     }
 
     .ingredient-panel__role {
@@ -987,6 +1011,21 @@
     .benefits-list {
       display: flex;
       flex-direction: column;
+    }
+
+    .benefits__texture {
+      margin-top: 2.25rem;
+      border: 1px solid var(--gold-hairline);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0B0D0A;
+    }
+
+    .benefits__texture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .benefit-item {
@@ -1102,6 +1141,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .showcase__view--contain img {
+      object-fit: contain;
+      background: #0B0D0A;
     }
 
     .showcase__thumbs {
@@ -2203,6 +2247,18 @@
               </svg>
             </div>
 
+            <div class="ingredient-panel__media">
+              <img
+                src="avocado.jpg"
+                data-asset="avocado"
+                alt="Fresh halved green avocado on dark volcanic stone with warm gold rim lighting"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div class="ingredient-panel__body">
               <p class="ingredient-panel__role">Deep Lipid Nourishment</p>
               <h3 class="ingredient-panel__name">Avocado Extract</h3>
@@ -2254,6 +2310,17 @@
           <p style="color:var(--ivory-soft);max-width:40ch;">
             Formulated for everyday comfort across all skin types, Y3 Cream nurtures clarity, hydration, and smoothness without harshness.
           </p>
+          <div class="benefits__texture">
+            <img
+              src="texture.jpg"
+              data-asset="texture"
+              alt="Velvety ivory-avocado cream swirl macro texture on dark slate"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
 
         <div class="benefits-list">
@@ -2327,27 +2394,27 @@
                 </div>
               </div>
 
-              <!-- View 2: Outer Box -->
-              <div class="showcase__view" id="viewBox">
+              <!-- View 2: In Hand -->
+              <div class="showcase__view showcase__view--contain" id="viewHand">
                 <img
-                  src="box.jpg"
-                  data-asset="box"
-                  alt="ALVORA Avocado Brightening & Pigmentation Cream 25 gm black and gold outer carton box"
-                  width="800"
-                  height="800"
+                  src="hand.jpg"
+                  data-asset="hand"
+                  alt="Elegant hand cradling the ALVORA Avocado Brightening & Pigmentation Cream 25 gm jar"
+                  width="896"
+                  height="1120"
                   loading="lazy"
                   decoding="async"
                 />
                 <div class="studio-fallback" aria-hidden="true">
                   <svg width="48" height="48" style="color:var(--gold-primary);margin-bottom:0.75rem;"><use href="#botanical-sprig"></use></svg>
-                  <span class="eyebrow">Outer Carton &middot; 25 gm</span>
+                  <span class="eyebrow">In Hand &middot; 25 gm</span>
                   <p style="font-family:var(--font-serif);font-size:1.35rem;margin-top:0.5rem;">ALVORA&reg; Y3 Cream</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Switcher between Jar & Box -->
+          <!-- Switcher between Jar & In Hand -->
           <div class="showcase__thumbs" role="tablist" aria-label="Product packaging views">
             <button
               type="button"
@@ -2371,15 +2438,15 @@
               class="showcase__thumb-btn"
               role="tab"
               aria-selected="false"
-              aria-controls="viewBox"
-              data-target="viewBox"
+              aria-controls="viewHand"
+              data-target="viewHand"
             >
               <span class="showcase__thumb-mini">
-                <img src="box.jpg" data-asset="box" alt="" loading="lazy" decoding="async" />
+                <img src="hand.jpg" data-asset="hand" alt="" loading="lazy" decoding="async" />
               </span>
               <span>
-                <span class="showcase__thumb-label">The Box</span>
-                <span class="showcase__thumb-sub">Signature Botanical Carton</span>
+                <span class="showcase__thumb-label">In Hand</span>
+                <span class="showcase__thumb-sub">25 gm Jar Scale &amp; Finish</span>
               </span>
             </button>
           </div>
@@ -2806,7 +2873,9 @@
     const IMAGE_PATHS = {
       hero: 'hero.jpg',
       jar: 'jar.jpg',
-      box: 'box.jpg'
+      hand: 'hand.jpg',
+      avocado: 'avocado.jpg',
+      texture: 'texture.jpg'
     };
 
     (function () {
