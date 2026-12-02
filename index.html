@@ -1068,6 +1068,191 @@
     }
 
     /* ==========================================================================
+       9B. SECTION 5B: MADE FOR YOUR SKIN (FOUR LUXURY CARDS + GSAP)
+       ========================================================================== */
+    .skin-needs {
+      padding-block: var(--section-pad);
+      background: linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-forest-deep) 52%, var(--bg-obsidian) 100%);
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .skin-needs__header {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: clamp(3rem, 6vw, 4.75rem);
+    }
+
+    @media (min-width: 860px) {
+      .skin-needs__header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .skin-needs__intro {
+      max-width: 640px;
+    }
+
+    .skin-needs__intro .section-title {
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .skin-needs__intro p {
+      color: var(--ivory-soft);
+      font-size: 1rem;
+    }
+
+    .skin-needs__jar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      align-self: flex-start;
+      padding: 0.85rem 1.25rem;
+      border: 1px solid var(--gold-hairline);
+      background: radial-gradient(circle at 30% 50%, rgba(201, 162, 75, 0.14), rgba(11, 13, 10, 0.82));
+    }
+
+    @media (min-width: 860px) {
+      .skin-needs__jar-wrap {
+        align-self: flex-end;
+      }
+    }
+
+    .skin-needs__floating-jar {
+      width: 96px;
+      height: auto;
+      display: block;
+      will-change: transform;
+    }
+
+    .skin-needs__jar-caption {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      line-height: 1.55;
+    }
+
+    .skin-needs__jar-caption span {
+      display: block;
+      color: var(--ivory-muted);
+      letter-spacing: 0.16em;
+      margin-top: 0.2rem;
+    }
+
+    .skin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+
+    @media (min-width: 760px) {
+      .skin-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .skin-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: rgba(11, 13, 10, 0.88);
+      border: 1px solid var(--gold-hairline);
+      overflow: hidden;
+      transition: border-color 0.5s ease, box-shadow 0.6s var(--ease-luxury);
+    }
+
+    .skin-card:hover {
+      border-color: var(--gold-primary);
+      box-shadow: 0 32px 72px -28px rgba(0, 0, 0, 0.92);
+    }
+
+    .skin-card__media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #0B0D0A;
+    }
+
+    .skin-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+    }
+
+    .skin-card__body {
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      border-top: 1px solid var(--gold-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .skin-card__num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold-primary);
+      letter-spacing: 0.12em;
+    }
+
+    .skin-card__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ivory);
+    }
+
+    .skin-card__copy {
+      font-size: 0.96rem;
+      color: var(--ivory-soft);
+      line-height: 1.75;
+      max-width: 44ch;
+    }
+
+    .skin-needs__note {
+      margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gold-hairline);
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* Hidden Real Customer Results Section (remains hidden until consented customer photos are supplied) */
+    .real-results {
+      padding-block: var(--section-pad);
+      background-color: var(--bg-obsidian);
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 840px) {
+      .results-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .result-card {
+      border: 1px solid var(--gold-hairline);
+      background: rgba(20, 38, 26, 0.25);
+      padding: 1.75rem;
+    }
+
+    /* ==========================================================================
        10. SECTION 6: PRODUCT SHOWCASE (JAR & BOX, 25 GM, [PRICE])
        ========================================================================== */
     .showcase {
@@ -2061,6 +2246,9 @@
       .map-pin-ring::after,
       .map-pin-ring svg,
       .map-pin-badge::after,
+      .skin-needs__floating-jar,
+      .skin-card,
+      .skin-card__media img,
       .wa-float__btn,
       .wa-float__btn::after,
       .wa-float__label,
@@ -2368,6 +2556,155 @@
     </section>
 
     <!-- ======================================================================
+         SECTION 5B: MADE FOR YOUR SKIN (FOUR LUXURY CARDS)
+         ====================================================================== -->
+    <section class="skin-needs" id="made-for-your-skin" aria-labelledby="skinNeedsHeading">
+      <div class="container">
+        <div class="skin-needs__header">
+          <div class="skin-needs__intro">
+            <span class="eyebrow eyebrow--left">Made for Your Skin</span>
+            <h2 class="section-title" id="skinNeedsHeading">Gentle Care for <em>Every Tone</em></h2>
+            <p>
+              Formulated with Avocado Extract and Vitamin E for all skin types, Y3 Cream nurtures natural skin comfort and everyday radiance.
+            </p>
+          </div>
+
+          <div class="skin-needs__jar-wrap">
+            <img
+              src="jar-cutout.png"
+              data-asset="jarCutout"
+              alt="ALVORA Y3 Avocado Brightening & Pigmentation Cream 25 gm jar"
+              class="skin-needs__floating-jar"
+              width="740"
+              height="680"
+            />
+            <div class="skin-needs__jar-caption">
+              ALVORA&reg; Y3 Cream
+              <span>Avocado Extract &amp; Vitamin E &middot; 25 gm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skin-grid">
+          <article class="skin-card">
+            <div class="skin-card__media">
+              <img
+                src="skin-1.jpg"
+                data-asset="skin1"
+                alt="Macro close-up of healthy Indian skin cheek with natural visible pores beside ALVORA Y3 Cream jar"
+                width="896"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="skin-card__body">
+              <span class="skin-card__num">01</span>
+              <h3 class="skin-card__title">Dull-looking skin</h3>
+              <p class="skin-card__copy">
+                Helps brighten the look of skin and leaves the complexion looking fresh and rested with daily Avocado Extract and Vitamin E care.
+              </p>
+            </div>
+          </article>
+
+          <article class="skin-card">
+            <div class="skin-card__media">
+              <img
+                src="skin-2.jpg"
+                data-asset="skin2"
+                alt="Macro close-up of natural Indian forehead skin texture with visible pores beside ALVORA Y3 Cream jar"
+                width="896"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="skin-card__body">
+              <span class="skin-card__num">02</span>
+              <h3 class="skin-card__title">Uneven-looking tone</h3>
+              <p class="skin-card__copy">
+                Supports a balanced, harmonious-looking skin tone and natural luminosity suitable for every skin type.
+              </p>
+            </div>
+          </article>
+
+          <article class="skin-card">
+            <div class="skin-card__media">
+              <img
+                src="skin-3.jpg"
+                data-asset="skin3"
+                alt="Macro close-up of healthy deep-toned Indian skin around the lips with visible pores beside ALVORA Y3 Cream jar"
+                width="896"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="skin-card__body">
+              <span class="skin-card__num">03</span>
+              <h3 class="skin-card__title">Dark-spot appearance</h3>
+              <p class="skin-card__copy">
+                Helps reduce the appearance of pigmentation and uneven marks gently over consistent daily use.
+              </p>
+            </div>
+          </article>
+
+          <article class="skin-card">
+            <div class="skin-card__media">
+              <img
+                src="skin-4.jpg"
+                data-asset="skin4"
+                alt="Macro close-up of natural Indian hand skin with a pearl-sized dab of cream beside ALVORA Y3 Cream jar"
+                width="896"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="skin-card__body">
+              <span class="skin-card__num">04</span>
+              <h3 class="skin-card__title">Dry, rough texture</h3>
+              <p class="skin-card__copy">
+                Delivers lasting moisturisation with rich Avocado Extract lipids and Vitamin E to leave skin feeling soft and smooth.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="skin-needs__note">Results vary by skin type. Patch test before use.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5C: REAL CUSTOMER RESULTS (HIDDEN UNTIL VERIFIED CONSENTED PHOTOS ARE SUPPLIED)
+         Display only with genuine customer photos, written consent, usage period, and "Results vary." note.
+         ====================================================================== -->
+    <section class="real-results" id="real-customer-results" aria-labelledby="realResultsHeading" hidden aria-hidden="true">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Verified Stories</span>
+          <h2 class="section-title" id="realResultsHeading">Real Customer <em>Results</em></h2>
+          <p>Published strictly with genuine customer photographs, written consent, and verified usage period.</p>
+        </div>
+
+        <div class="results-grid">
+          <article class="result-card" data-consent-verified="false">
+            <figure>
+              <img src="" alt="" loading="lazy" decoding="async" />
+              <figcaption>
+                <p data-field="customer-name"></p>
+                <p data-field="usage-period"></p>
+                <p data-field="written-consent-ref"></p>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <p class="skin-needs__note">Results vary.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
          SECTION 6: PRODUCT SHOWCASE (JAR & BOX, 25 GM)
          ====================================================================== -->
     <section class="showcase" id="product-showcase" aria-labelledby="showcaseHeading">
@@ -2520,7 +2857,7 @@
             <span class="ritual-step__num">01</span>
             <h3 class="ritual-step__title">Cleanse</h3>
             <p class="ritual-step__text">
-              Begin with a gentle facial cleanser to remove surface impurities, then pat skin dry with a soft towel.
+              Begin with a gentle facial cleanser to wash away surface impurities, then pat skin dry with a soft towel.
             </p>
           </div>
 
@@ -2845,6 +3182,10 @@
     </span>
   </a>
 
+  <!-- GSAP & ScrollTrigger for Made for Your Skin animations -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
   <!-- ========================================================================
        JAVASCRIPT: STORE DETAILS, ASSET CONFIG, NAVIGATION, PARALLAX & REVEALS
        ======================================================================== -->
@@ -2873,9 +3214,14 @@
     const IMAGE_PATHS = {
       hero: 'hero.jpg',
       jar: 'jar.jpg',
+      jarCutout: 'jar-cutout.png',
       hand: 'hand.jpg',
       avocado: 'avocado.jpg',
-      texture: 'texture.jpg'
+      texture: 'texture.jpg',
+      skin1: 'skin-1.jpg',
+      skin2: 'skin-2.jpg',
+      skin3: 'skin-3.jpg',
+      skin4: 'skin-4.jpg'
     };
 
     (function () {
@@ -3200,6 +3546,73 @@
             tiltStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
           });
         }
+      }
+
+      // 8. GSAP Scroll Animations for "Made for Your Skin"
+      const initMadeForSkinGSAP = () => {
+        if (prefersReducedMotion || !window.gsap || !window.ScrollTrigger) return;
+        const gsap = window.gsap;
+        gsap.registerPlugin(window.ScrollTrigger);
+
+        // Cards slide in smoothly on scroll (triggered individually per card)
+        document.querySelectorAll('.skin-card').forEach((card, idx) => {
+          gsap.fromTo(
+            card,
+            { y: 34, opacity: 0.2 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              delay: (idx % 2) * 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 98%',
+                once: true
+              }
+            }
+          );
+        });
+
+        // Skin images zoom slowly during scroll through section without clipping composited jar
+        document.querySelectorAll('.skin-card__media img').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { scale: 1, transformOrigin: '70% 75%' },
+            {
+              scale: 1.045,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img.closest('.skin-card'),
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2
+              }
+            }
+          );
+        });
+
+        // Composited real jar floats gently
+        const floatingJar = document.querySelector('.skin-needs__floating-jar');
+        if (floatingJar) {
+          gsap.to(floatingJar, {
+            y: -10,
+            rotation: 0.8,
+            duration: 3.1,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+        }
+
+        window.ScrollTrigger.refresh();
+      };
+
+      if (document.readyState === 'complete') {
+        initMadeForSkinGSAP();
+      } else {
+        window.addEventListener('load', initMadeForSkinGSAP, { once: true });
       }
     })();
   </script>
