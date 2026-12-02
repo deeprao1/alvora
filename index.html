@@ -9,6 +9,11 @@
     content="Discover ALVORA® Y3 Cream — Avocado Brightening &amp; Pigmentation Cream (25 gm) with Avocado Extract and Vitamin E. Crafted by Nature. Perfected by Science. Available at Ashoka Pharmacy. Order enquiries on WhatsApp." />
   <meta name="theme-color" content="#0B0D0A" />
 
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="ALVORA® Premium Skincare" />
   <meta property="og:title" content="ALVORA® Y3 Cream — Reveal Your Natural Glow" />
@@ -3205,6 +3210,1217 @@
       }
     }
   </style>
+
+  <style id="alvora-mobile-luxury-css">
+    /* ==========================================================================
+       MOBILE-FIRST LUXURY UPGRADE LAYER (additive only)
+       Desktop (>= 768px / 960px) remains untouched.
+       ========================================================================== */
+
+    /* Hide mobile-only injected elements on desktop */
+    @media (min-width: 768px) {
+      .mob-buy-bar,
+      .mob-chips,
+      .mob-trust-strip,
+      .mob-ritual-cta,
+      .mob-carousel-dots,
+      .mob-drawer-wa,
+      .mob-grain {
+        display: none !important;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .mob-hero-trust {
+        display: none !important;
+      }
+    }
+
+    /* ---- Hero Mobile-First 3-Second Layout (<= 959px) ---- */
+    @media (max-width: 959px) {
+      .hero {
+        min-height: 100svh;
+        padding-top: calc(var(--nav-height) + 0.35rem);
+        padding-bottom: 43svh;
+      }
+
+      .hero__tag {
+        margin-bottom: 0.4rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.24em;
+      }
+
+      .hero__title {
+        font-size: clamp(2.35rem, 9.4vw, 3.05rem);
+        line-height: 0.98;
+        margin-bottom: 0.5rem;
+        text-wrap: balance;
+      }
+
+      .hero__subtitle {
+        font-size: 0.94rem;
+        line-height: 1.5;
+        margin-bottom: 0.85rem;
+        text-wrap: pretty;
+      }
+
+      .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .hero__actions .btn-gold {
+        width: 100%;
+        min-height: 54px;
+        border-radius: 2px;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 14px 32px -12px rgba(201, 162, 75, 0.5);
+      }
+
+      .hero__actions .btn-outline {
+        width: auto;
+        align-self: center;
+        min-height: 48px;
+        padding: 0.5rem 1rem;
+        border: none;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        color: var(--ivory-soft);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        text-decoration-color: var(--gold-muted);
+      }
+
+      .mob-hero-trust {
+        display: block;
+        text-align: center;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        line-height: 1.55;
+        margin-bottom: 0.65rem;
+      }
+
+      .hero__meta {
+        justify-content: center;
+        padding-top: 0.65rem;
+        font-size: 0.64rem;
+      }
+
+      /* Staggered hero fade-up sequence (~1.2s total) */
+      .hero__content .hero__tag,
+      .hero__content .hero__title,
+      .hero__content .hero__subtitle,
+      .hero__content .hero__actions,
+      .hero__content .mob-hero-trust {
+        animation: mobHeroRise 0.72s var(--ease-luxury) both;
+      }
+
+      .hero__content .hero__tag { animation-delay: 0.05s; }
+      .hero__content .hero__title { animation-delay: 0.18s; }
+      .hero__content .hero__subtitle { animation-delay: 0.32s; }
+      .hero__content .hero__actions { animation-delay: 0.45s; }
+      .hero__content .mob-hero-trust { animation-delay: 0.58s; }
+
+      @keyframes mobHeroRise {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Gentle vertical scroll cue at bottom of mobile hero */
+      .upg-scroll-cue {
+        display: flex !important;
+        bottom: 0.6rem;
+        font-size: 0.56rem;
+        letter-spacing: 0.28em;
+      }
+
+      .upg-scroll-cue i {
+        height: 22px;
+      }
+    }
+
+    /* ---- Mobile-First Luxury Rules (<= 767px) ---- */
+    @media (max-width: 767px) {
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      /* Generous section breathing room */
+      .brand-story,
+      .ingredients,
+      .benefits,
+      .skin-needs,
+      .results-ba,
+      .showcase,
+      .ritual,
+      .faq,
+      .store-locator {
+        padding-block: clamp(4.5rem, 16vw, 6rem);
+        scroll-margin-top: 132px;
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.26em;
+      }
+
+      .section-title,
+      .brand-story__quote,
+      .showcase__name,
+      .store-card__name {
+        text-wrap: balance;
+      }
+
+      p {
+        font-size: 1rem;
+        line-height: 1.75;
+        text-wrap: pretty;
+      }
+
+      .hero__subtitle {
+        font-size: 0.94rem;
+        line-height: 1.5;
+      }
+
+      .ba-disclaimer,
+      .footer__disclaimer,
+      .mob-hero-trust {
+        font-size: 0.75rem;
+      }
+
+      .mob-hero-trust {
+        font-size: 0.625rem;
+      }
+
+      /* Static film-grain velvet depth overlay */
+      .mob-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        pointer-events: none;
+        opacity: 0.032;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      }
+
+      /* 48x48 minimum tap targets on mobile */
+      .menu-toggle {
+        min-width: 48px;
+        min-height: 48px;
+        padding: 12px;
+      }
+
+      .ba-handle,
+      .ba-zoom-btn,
+      .ba-lightbox__close,
+      .ba-dot,
+      .upg-top {
+        min-width: 48px;
+        min-height: 48px;
+      }
+
+      .faq-item summary {
+        min-height: 56px;
+        padding-block: 1.15rem;
+      }
+
+      /* Tap feedback on buttons & cards */
+      .btn,
+      .ingredient-panel,
+      .skin-card,
+      .ba-card,
+      .ritual-step,
+      .showcase__thumb-btn {
+        transition: transform 0.12s var(--ease-luxury), border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.65s var(--ease-luxury);
+      }
+
+      .btn:active,
+      .ingredient-panel:active,
+      .skin-card:active,
+      .ba-card:active,
+      .ritual-step:active,
+      .showcase__thumb-btn:active {
+        transform: scale(0.97);
+        box-shadow: 0 0 24px rgba(201, 162, 75, 0.22);
+      }
+
+      /* Post-Hero Trust Strip */
+      .mob-trust-strip {
+        padding: 1.15rem clamp(1rem, 4vw, 1.5rem);
+        background: rgba(14, 27, 18, 0.72);
+        border-top: 1px solid var(--gold-hairline);
+        border-bottom: 1px solid var(--gold-hairline);
+      }
+
+      .mob-trust-strip__list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        list-style: none;
+        text-align: center;
+      }
+
+      .mob-trust-strip__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        line-height: 1.38;
+        color: var(--ivory-soft);
+      }
+
+      .mob-trust-strip__item svg {
+        color: var(--gold-primary);
+        flex-shrink: 0;
+      }
+
+      /* Swipeable horizontal carousels for Ingredients & Made for Your Skin */
+      .ingredients-grid,
+      .skin-grid {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 0.25rem;
+        padding-bottom: 0.35rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .ingredients-grid::-webkit-scrollbar,
+      .skin-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .ingredients-grid .ingredient-panel,
+      .skin-grid .skin-card {
+        flex: 0 0 86%;
+        scroll-snap-align: start;
+      }
+
+      .mob-carousel-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        margin-top: 1rem;
+      }
+
+      .mob-carousel-dot {
+        min-width: 48px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mob-carousel-dot::after {
+        content: "";
+        width: 10px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--gold-muted);
+        transition: width 0.35s var(--ease-luxury), background-color 0.35s ease;
+      }
+
+      .mob-carousel-dot.is-active::after {
+        width: 28px;
+        background: var(--gold-light);
+      }
+
+      /* Drawer luxury upgrade */
+      .mobile-drawer {
+        gap: 0.25rem;
+        padding: 5.5rem 1.75rem calc(2rem + env(safe-area-inset-bottom, 0px));
+        justify-content: space-between;
+      }
+
+      .mobile-drawer .mobile-nav-link {
+        width: 100%;
+        max-width: 320px;
+        min-height: 48px;
+        justify-content: center;
+        font-size: 2rem;
+        padding-block: 0.75rem;
+        border-bottom: 1px solid var(--gold-hairline);
+      }
+
+      .mobile-drawer .mobile-nav-link.btn-gold {
+        border-bottom: none;
+        margin-top: 0.75rem;
+        font-family: var(--font-sans);
+        font-size: 0.74rem;
+        min-height: 50px;
+      }
+
+      .mob-drawer-wa {
+        width: 100%;
+        max-width: 320px;
+        min-height: 54px;
+        border-radius: 2px;
+        margin-top: auto;
+      }
+
+      .mobile-drawer.is-open .mobile-nav-link:nth-child(7),
+      .mobile-drawer.is-open .mob-drawer-wa {
+        transition-delay: 0.42s;
+      }
+
+      /* Sticky Section Chips Bar below header */
+      .mob-chips {
+        position: fixed;
+        top: 74px;
+        left: 0;
+        right: 0;
+        z-index: 990;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding-inline: 1rem;
+        background: rgba(11, 13, 10, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--gold-hairline);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.4s var(--ease-luxury), opacity 0.35s ease;
+      }
+
+      .mob-chips::-webkit-scrollbar {
+        display: none;
+      }
+
+      body.has-mob-chips .mob-chips {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mob-chip {
+        flex: 0 0 auto;
+        min-height: 48px;
+        padding: 0 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.66rem;
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ivory-muted);
+        white-space: nowrap;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .mob-chip.is-active {
+        color: var(--gold-light);
+      }
+
+      .mob-chip.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 6px;
+        height: 1px;
+        background: var(--gold-gradient);
+      }
+
+      /* Post-Benefits "Ready to begin your ritual?" panel */
+      .mob-ritual-cta {
+        padding: clamp(3.5rem, 12vw, 4.5rem) clamp(1.25rem, 4vw, 2rem);
+        background: linear-gradient(180deg, var(--bg-obsidian) 0%, rgba(20, 38, 26, 0.55) 50%, var(--bg-obsidian) 100%);
+        border-bottom: 1px solid var(--gold-hairline);
+        text-align: center;
+      }
+
+      .mob-ritual-cta__card {
+        padding: 2.25rem 1.35rem;
+        border: 1px solid var(--gold-muted);
+        background: radial-gradient(circle at 50% 0%, rgba(201, 162, 75, 0.12), rgba(11, 13, 10, 0.9) 70%);
+      }
+
+      .mob-ritual-cta__title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.85rem, 7vw, 2.35rem);
+        font-weight: 400;
+        line-height: 1.15;
+        color: var(--ivory);
+        margin-bottom: 0.75rem;
+        text-wrap: balance;
+      }
+
+      .mob-ritual-cta__copy {
+        font-size: 0.95rem;
+        color: var(--ivory-soft);
+        margin-bottom: 1.5rem;
+      }
+
+      .mob-ritual-cta__btn {
+        width: 100%;
+        min-height: 54px;
+        border-radius: 2px;
+      }
+
+      .mob-ritual-cta__store {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        margin-top: 0.45rem;
+        padding-inline: 1rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ivory-soft);
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        text-decoration-color: var(--gold-muted);
+      }
+
+      /* Ritual steps 0.1s stagger */
+      .ritual .reveal-delay-1 { transition-delay: 0.1s; }
+      .ritual .reveal-delay-2 { transition-delay: 0.2s; }
+
+      /* Benefit numeral viewport-center gold glow */
+      .benefit-item.is-center-glow .benefit-item__index {
+        color: var(--gold-light);
+        text-shadow: 0 0 20px rgba(243, 220, 155, 0.65);
+      }
+
+      /* Store card effortless 2-column buttons on mobile */
+      .store-card__actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .store-card__actions .btn {
+        min-width: 0;
+        min-height: 50px;
+        padding: 0.82rem 0.65rem;
+        font-size: 0.64rem;
+        letter-spacing: 0.14em;
+      }
+
+      .store-card__actions #storeCallBtn:not([hidden]) {
+        grid-column: 1 / -1;
+      }
+
+      /* Thumb-zone persistent Buy Bar */
+      .mob-buy-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 955;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        padding: 0.7rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+        background: rgba(11, 13, 10, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--gold-muted);
+        box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.65);
+        transform: translateY(110%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.45s var(--ease-luxury), opacity 0.35s ease;
+      }
+
+      body.has-mob-buy-bar .mob-buy-bar {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* When #mobileStickyBar is active, stack Buy Bar cleanly above it */
+      body.has-mobile-sticky-bar.has-mob-buy-bar .mob-buy-bar {
+        bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+        padding-bottom: 0.7rem;
+      }
+
+      .mob-buy-bar__info {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .mob-buy-bar__title {
+        font-family: var(--font-serif);
+        font-size: 1.05rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--ivory);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mob-buy-bar__price {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--gold-light);
+      }
+
+      .mob-buy-bar__cta {
+        flex-shrink: 0;
+        min-height: 48px;
+        padding: 0.75rem 1.15rem;
+        border-radius: 2px;
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+      }
+
+      /* Prevent overlap between Buy Bar, .wa-float, .upg-top, and footer */
+      body.has-mob-buy-bar .wa-float {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(18px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      body.has-mob-buy-bar .upg-top {
+        bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.has-mobile-sticky-bar.has-mob-buy-bar .upg-top {
+        bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .site-footer {
+        padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.has-mobile-sticky-bar .site-footer {
+        padding-bottom: calc(12.5rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* ---- Reduced Motion Overrides for Mobile Luxury Layer ---- */
+    @media (prefers-reduced-motion: reduce) {
+      .hero__content .hero__tag,
+      .hero__content .hero__title,
+      .hero__content .hero__subtitle,
+      .hero__content .hero__actions,
+      .hero__content .mob-hero-trust {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .mob-buy-bar,
+      .mob-chips,
+      .mob-carousel-dot::after,
+      .btn,
+      .ingredient-panel,
+      .skin-card,
+      .ba-card,
+      .ritual-step,
+      .showcase__thumb-btn {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <style id="alvora-reels-css">
+    /* ==========================================================================
+       AS SEEN ON INSTAGRAM REELS SECTION (additive only)
+       ========================================================================== */
+    .reels {
+      padding-block: var(--section-pad);
+      background: linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-forest-deep) 52%, var(--bg-obsidian) 100%);
+      border-top: 1px solid var(--gold-hairline);
+    }
+
+    .reels__header {
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .reels__header .section-title {
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .reels__follow {
+      min-height: 48px;
+    }
+
+    .reels__track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 0.25rem;
+      padding-bottom: 0.45rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .reels__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .reels__track {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 2.5vw, 2rem);
+        max-width: 1080px;
+        margin-inline: auto;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding-bottom: 0;
+      }
+
+      .reels__track[data-reels-count="4"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        max-width: 1200px;
+      }
+    }
+
+    .reel-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 560px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(201, 162, 75, 0.14) 0%, rgba(20, 38, 26, 0.42) 48%, rgba(11, 13, 10, 0.98) 100%);
+      border: 1px solid var(--gold-hairline);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: border-color 0.45s ease, box-shadow 0.55s var(--ease-luxury), transform 0.95s var(--ease-luxury), opacity 0.95s var(--ease-luxury);
+    }
+
+    .reel-slot {
+      flex: 0 0 78%;
+      min-width: 0;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 768px) {
+      .reel-slot {
+        flex: initial;
+      }
+
+      .reel-card {
+        min-height: 620px;
+      }
+    }
+
+    .reel-slot__ext {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--gold-hairline);
+      transition: color 0.3s ease, text-decoration-color 0.3s ease;
+    }
+
+    .reel-slot__ext:hover,
+    .reel-slot__ext:focus-visible {
+      color: var(--gold-light);
+      text-decoration-color: var(--gold-primary);
+    }
+
+    .reel-card:hover,
+    .reel-card:focus-visible {
+      border-color: var(--gold-primary);
+      box-shadow: 0 26px 60px -26px rgba(201, 162, 75, 0.28), 0 22px 48px -24px rgba(0, 0, 0, 0.92);
+    }
+
+    .reel-card__poster {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      text-align: center;
+      transition: opacity 0.6s var(--ease-luxury);
+    }
+
+    .reel-card__play {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      background: rgba(11, 13, 10, 0.72);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(201, 162, 75, 0.22);
+      transition: transform 0.45s var(--ease-luxury), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.45s var(--ease-luxury);
+    }
+
+    .reel-card__spinner {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--gold-light);
+      border-right-color: var(--gold-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .reel-card.is-loading .reel-card__spinner {
+      opacity: 1;
+      animation: reelSpin 0.95s linear infinite;
+    }
+
+    @keyframes reelSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .reel-card:hover .reel-card__play {
+      transform: scale(1.07);
+      border-color: var(--gold-light);
+      background: rgba(20, 38, 26, 0.88);
+      box-shadow: 0 0 36px rgba(243, 220, 155, 0.34);
+    }
+
+    .reel-card__label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .reel-card__num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ivory-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .reel-card__embed {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #0B0D0A;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s var(--ease-luxury);
+    }
+
+    .reel-card__embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0B0D0A;
+    }
+
+    .reel-card.is-loaded {
+      cursor: default;
+    }
+
+    .reel-card.is-loaded .reel-card__poster {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reel-card.is-loaded .reel-card__embed {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reel-card__fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      padding: 1.5rem;
+      background: rgba(11, 13, 10, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .reel-card.is-embed-fallback {
+      cursor: default;
+    }
+
+    .reel-card.is-embed-fallback .reel-card__poster,
+    .reel-card.is-embed-fallback .reel-card__embed {
+      display: none;
+    }
+
+    .reel-card.is-embed-fallback .reel-card__fallback {
+      display: flex;
+    }
+
+    .reel-card__fallback-note {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ivory);
+      line-height: 1.3;
+    }
+
+    .reels__dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      margin-top: 1.15rem;
+    }
+
+    @media (min-width: 768px) {
+      .reels__dots {
+        display: none;
+      }
+    }
+
+    .reels__dot {
+      min-width: 48px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reels__dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold-muted);
+      transition: width 0.35s var(--ease-luxury), background-color 0.35s ease;
+    }
+
+    .reels__dot.is-active::after {
+      width: 24px;
+      background: var(--gold-light);
+    }
+
+    @media (max-width: 767px) {
+      .reels {
+        padding-block: clamp(4.5rem, 16vw, 6rem);
+        scroll-margin-top: 132px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reel-card,
+      .reel-card__play,
+      .reel-card__poster,
+      .reel-card__embed,
+      .reels__dot::after,
+      .ig-tile,
+      .ig-tile__img,
+      .ig-tile__overlay {
+        transition: none !important;
+        transform: none !important;
+      }
+
+      .reel-card.is-loading .reel-card__spinner,
+      .ig-skeleton::after {
+        animation: none !important;
+      }
+
+      .ig-tile {
+        opacity: 1 !important;
+      }
+    }
+
+    /* ---- Instagram Feed Grid Upgrade (additive inside #instagram) ---- */
+    #reelsTrack,
+    #reelsDots {
+      display: none !important;
+    }
+
+    .ig-profile {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem 1.25rem;
+      margin-top: 1.35rem;
+      padding: 0.85rem 1.25rem;
+      border: 1px solid var(--gold-hairline);
+      background: rgba(11, 13, 10, 0.72);
+    }
+
+    .ig-profile__id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ig-profile__avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--gold-gradient);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ig-profile__avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-obsidian);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .ig-profile__avatar-leaves {
+      width: 16px;
+      height: 10px;
+      display: block;
+    }
+
+    .ig-profile__avatar-word {
+      font-family: var(--font-serif);
+      font-size: 0.48rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      margin-top: 1px;
+    }
+
+    .ig-profile__meta {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .ig-profile__handle {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+    }
+
+    .ig-profile__sub {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+    }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      max-width: 960px;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 768px) {
+      .ig-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .ig-tile,
+    .ig-skeleton {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--gold-hairline);
+      background: #0B0D0A;
+      overflow: hidden;
+    }
+
+    .ig-tile {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury), border-color 0.35s ease;
+    }
+
+    .ig-tile.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ig-tile__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.75s var(--ease-luxury);
+    }
+
+    .ig-tile__badge {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(11, 13, 10, 0.76);
+      border: 1px solid var(--gold-hairline);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .ig-tile__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: radial-gradient(circle at center, rgba(201, 162, 75, 0.16), rgba(11, 13, 10, 0.72));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .ig-tile__overlay-label {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding-bottom: 0.28rem;
+      border-bottom: 1px solid var(--gold-primary);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ig-tile:hover,
+      .ig-tile:focus-visible {
+        border-color: var(--gold-primary);
+      }
+
+      .ig-tile:hover .ig-tile__img,
+      .ig-tile:focus-visible .ig-tile__img {
+        transform: scale(1.06);
+      }
+
+      .ig-tile:hover .ig-tile__overlay,
+      .ig-tile:focus-visible .ig-tile__overlay {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .ig-tile {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .ig-tile:active {
+        transform: scale(0.97);
+        border-color: var(--gold-primary);
+      }
+    }
+
+    /* Shimmering gold skeleton tiles while loading */
+    .ig-skeleton {
+      background: rgba(20, 38, 26, 0.28);
+    }
+
+    .ig-skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(243, 220, 155, 0.16) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: igShimmer 1.6s ease-in-out infinite;
+    }
+
+    @keyframes igShimmer {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    .ig-actions {
+      margin-top: clamp(1.75rem, 4vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .ig-actions .btn {
+      min-height: 48px;
+    }
+  </style>
 </head>
 
 <body>
@@ -3405,6 +4621,19 @@
                 <path d="M32 18L34.5 29.5L46 32L34.5 34.5L32 46L29.5 34.5L18 32L29.5 29.5Z" fill="none"
                   stroke="currentColor" stroke-width="1" />
               </svg>
+            </div>
+
+            <div class="ingredient-panel__media">
+              <img src="vitamin-e.jpg" data-asset="vitaminE"
+                alt="Golden Vitamin E oil droplets on dark volcanic stone with fresh green leaves" width="1024"
+                height="1024" loading="lazy" decoding="async" />
+              <div class="studio-fallback" aria-hidden="true">
+                <svg width="44" height="44" style="color:var(--gold-primary);margin-bottom:0.75rem;">
+                  <use href="#botanical-sprig"></use>
+                </svg>
+                <span class="eyebrow">Radiance &amp; Protection</span>
+                <p style="font-family:var(--font-serif);font-size:1.35rem;margin-top:0.5rem;">Vitamin E</p>
+              </div>
             </div>
 
             <div class="ingredient-panel__body">
@@ -3959,6 +5188,58 @@
           <p class="showcase__exclusivity" id="showcaseAvailability">Available at Ashoka Pharmacy. Order enquiries on
             WhatsApp.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6B: AS SEEN ON INSTAGRAM
+         ====================================================================== -->
+    <section class="reels" id="instagram" aria-labelledby="reelsHeading">
+      <div class="container">
+        <div class="reels__header reveal">
+          <span class="eyebrow">Follow Our Ritual</span>
+          <h2 class="section-title" id="reelsHeading">Seen on <em>Instagram</em></h2>
+          <div class="ig-profile">
+            <div class="ig-profile__id">
+              <span class="ig-profile__avatar" aria-hidden="true">
+                <span class="ig-profile__avatar-inner">
+                  <svg class="ig-profile__avatar-leaves"><use href="#brand-twin-leaves"></use></svg>
+                  <span class="ig-profile__avatar-word">ALVORA</span>
+                </span>
+              </span>
+              <div class="ig-profile__meta">
+                <span class="ig-profile__handle">@alvoraskincare</span>
+                <span class="ig-profile__sub">ALVORA&reg; Skincare</span>
+              </div>
+            </div>
+            <a
+              href="https://www.instagram.com/alvoraskincare/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline reels__follow"
+            >
+              Follow @alvoraskincare
+            </a>
+          </div>
+        </div>
+
+        <div class="ig-grid" id="igGrid" aria-live="polite"></div>
+        <div class="ig-actions" id="igActions">
+          <button type="button" class="btn btn-outline" id="igLoadMore" hidden>Load more</button>
+          <a
+            href="https://www.instagram.com/alvoraskincare/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            id="igViewAll"
+            hidden
+          >
+            View all on Instagram
+          </a>
+        </div>
+
+        <div class="reels__track" id="reelsTrack" role="region" aria-label="ALVORA Instagram Reels" hidden></div>
+        <div class="reels__dots" id="reelsDots" aria-label="Instagram reels pagination" hidden></div>
       </div>
     </section>
 
@@ -5403,6 +6684,562 @@
         }
       } catch (err) {
         if (window.console) console.warn('Alvora upgrade layer skipped:', err);
+      }
+    })();
+  </script>
+
+  <script id="alvora-mobile-luxury-js">
+    /* ==========================================================================
+       MOBILE-FIRST LUXURY CONVERSION LAYER (additive only)
+       ========================================================================== */
+    (function () {
+      'use strict';
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var isMobileMq = window.matchMedia('(max-width: 767px)');
+        var body = document.body;
+        var raf = window.requestAnimationFrame.bind(window);
+        var waUrl = (typeof WHATSAPP_ORDER_URL === 'string' && WHATSAPP_ORDER_URL)
+          ? WHATSAPP_ORDER_URL
+          : 'https://wa.me/917027405130?text=Hello%20ALVORA%2C%20I%20want%20to%20order%20the%20Y3%20Cream%20(25%20gm).%20Please%20share%20the%20price%20and%20delivery%20details.';
+
+        /* 1. Speed hygiene: lazy-load below-the-fold jar cutout without changing layout */
+        document.querySelectorAll('img[data-asset="jarCutout"]').forEach(function (img) {
+          if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+          if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+        });
+
+        /* 2. Static subtle film-grain overlay for mobile */
+        var grain = document.createElement('div');
+        grain.className = 'mob-grain';
+        grain.setAttribute('aria-hidden', 'true');
+        body.appendChild(grain);
+
+        /* 3. Hero trust line under CTA (mobile <= 959px) */
+        var heroActions = document.querySelector('.hero__actions');
+        if (heroActions && !document.querySelector('.mob-hero-trust')) {
+          var heroTrust = document.createElement('p');
+          heroTrust.className = 'mob-hero-trust';
+          heroTrust.textContent = 'Avocado Extract \u00B7 Vitamin E \u00B7 All Skin Types \u00B7 25 gm';
+          heroActions.insertAdjacentElement('afterend', heroTrust);
+        }
+
+        /* 4. Slim 3-item Trust Strip right after Hero (mobile <= 767px) */
+        var heroSection = document.querySelector('.hero');
+        if (heroSection && !document.querySelector('.mob-trust-strip')) {
+          var strip = document.createElement('aside');
+          strip.className = 'mob-trust-strip';
+          strip.setAttribute('aria-label', 'Key product highlights');
+          strip.innerHTML =
+            '<ul class="mob-trust-strip__list">' +
+              '<li class="mob-trust-strip__item">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2C7 7 5 12 5 16a7 7 0 0 0 14 0c0-4-2-9-7-14z"/><circle cx="12" cy="15" r="2.5"/></svg>' +
+                '<span>Avocado Extract &amp; Vitamin E</span>' +
+              '</li>' +
+              '<li class="mob-trust-strip__item">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg>' +
+                '<span>All Skin Types</span>' +
+              '</li>' +
+              '<li class="mob-trust-strip__item">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>' +
+                '<span>Authorized Pharmacy Stockist</span>' +
+              '</li>' +
+            '</ul>';
+          heroSection.insertAdjacentElement('afterend', strip);
+        }
+
+        /* 5. Post-Benefits "Ready to begin your ritual?" panel (mobile <= 767px) */
+        var benefitsSection = document.getElementById('benefits');
+        if (benefitsSection && !document.querySelector('.mob-ritual-cta')) {
+          var ritualPanel = document.createElement('section');
+          ritualPanel.className = 'mob-ritual-cta';
+          ritualPanel.setAttribute('aria-labelledby', 'mobRitualCtaTitle');
+          ritualPanel.innerHTML =
+            '<div class="mob-ritual-cta__card">' +
+              '<h2 class="mob-ritual-cta__title" id="mobRitualCtaTitle">Ready to begin your ritual?</h2>' +
+              '<p class="mob-ritual-cta__copy">ALVORA\u00AE Y3 Cream (25 gm) \u2014 crafted with Avocado Extract and Vitamin E for daily radiance.</p>' +
+              '<a href="' + waUrl + '" data-store-href="whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-gold mob-ritual-cta__btn" aria-label="Order ALVORA Y3 Cream on WhatsApp">Order on WhatsApp</a>' +
+              '<a href="#where-to-buy" class="mob-ritual-cta__store">or Find in Store</a>' +
+            '</div>';
+          benefitsSection.insertAdjacentElement('afterend', ritualPanel);
+        }
+
+        /* 6. Drawer WhatsApp CTA pinned at bottom */
+        var mobileDrawer = document.getElementById('mobileDrawer');
+        if (mobileDrawer && !mobileDrawer.querySelector('.mob-drawer-wa')) {
+          var drawerWa = document.createElement('a');
+          drawerWa.href = waUrl;
+          drawerWa.setAttribute('data-store-href', 'whatsapp');
+          drawerWa.target = '_blank';
+          drawerWa.rel = 'noopener noreferrer';
+          drawerWa.className = 'btn btn-gold mobile-nav-link mob-drawer-wa';
+          drawerWa.setAttribute('aria-label', 'Order ALVORA Y3 Cream on WhatsApp');
+          drawerWa.textContent = 'Order on WhatsApp';
+          drawerWa.addEventListener('click', function () {
+            var toggle = document.getElementById('menuToggle');
+            if (toggle && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+          });
+          mobileDrawer.appendChild(drawerWa);
+        }
+
+        /* 7. Swipeable carousel progress indicators for Ingredients & Made for Your Skin */
+        var setupCarousel = function (containerSelector, itemSelector, labelPrefix) {
+          var container = document.querySelector(containerSelector);
+          if (!container) return;
+          var items = Array.prototype.slice.call(container.querySelectorAll(itemSelector));
+          if (items.length < 2) return;
+
+          var dotsWrap = document.createElement('div');
+          dotsWrap.className = 'mob-carousel-dots';
+          dotsWrap.setAttribute('aria-label', labelPrefix + ' pagination');
+
+          var dots = items.map(function (_, i) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mob-carousel-dot' + (i === 0 ? ' is-active' : '');
+            btn.setAttribute('aria-label', 'View ' + labelPrefix + ' ' + (i + 1));
+            btn.addEventListener('click', function () {
+              container.scrollTo({
+                left: items[i].offsetLeft - container.offsetLeft,
+                behavior: reduce ? 'auto' : 'smooth'
+              });
+            });
+            dotsWrap.appendChild(btn);
+            return btn;
+          });
+
+          container.insertAdjacentElement('afterend', dotsWrap);
+
+          var scrollTick = false;
+          container.addEventListener('scroll', function () {
+            if (scrollTick) return;
+            scrollTick = true;
+            raf(function () {
+              var left = container.getBoundingClientRect().left;
+              var best = 0;
+              var bestDist = Infinity;
+              items.forEach(function (el, idx) {
+                var d = Math.abs(el.getBoundingClientRect().left - left);
+                if (d < bestDist) { bestDist = d; best = idx; }
+              });
+              dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === best); });
+              scrollTick = false;
+            });
+          }, { passive: true });
+        };
+
+        setupCarousel('.ingredients-grid', '.ingredient-panel', 'ingredient');
+        setupCarousel('.skin-grid', '.skin-card', 'skin concern');
+
+        /* 8. Showcase gallery touch swipe (The Jar <-> In Hand) */
+        var tiltStage = document.getElementById('tiltStage');
+        var thumbBtns = Array.prototype.slice.call(document.querySelectorAll('.showcase__thumb-btn'));
+        if (tiltStage && thumbBtns.length >= 2) {
+          var touchStartX = 0;
+          var touchStartY = 0;
+          tiltStage.addEventListener('touchstart', function (e) {
+            if (!e.touches || !e.touches[0]) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }, { passive: true });
+
+          tiltStage.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            var dx = e.changedTouches[0].clientX - touchStartX;
+            var dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+              var curIdx = thumbBtns.findIndex(function (b) { return b.classList.contains('is-active'); });
+              var nextIdx = dx < 0 ? (curIdx + 1) % thumbBtns.length : (curIdx - 1 + thumbBtns.length) % thumbBtns.length;
+              thumbBtns[nextIdx].click();
+            }
+          }, { passive: true });
+        }
+
+        /* 9. Sticky Section Chips Bar (only includes sections that exist in DOM) */
+        var chipSpecs = [
+          { id: '#ingredients', label: 'Ingredients' },
+          { id: '#benefits', label: 'Benefits' },
+          { id: '#before-after', label: 'Results' },
+          { id: '#how-to-use', label: 'How to Use' },
+          { id: '#faq', label: 'FAQ' }
+        ].filter(function (c) { return !!document.querySelector(c.id); });
+
+        var chipsBar = null;
+        var chipEls = [];
+        if (chipSpecs.length) {
+          chipsBar = document.createElement('nav');
+          chipsBar.className = 'mob-chips';
+          chipsBar.setAttribute('aria-label', 'Quick section navigation');
+          chipSpecs.forEach(function (spec, idx) {
+            var a = document.createElement('a');
+            a.className = 'mob-chip' + (idx === 0 ? ' is-active' : '');
+            a.href = spec.id;
+            a.textContent = spec.label;
+            chipsBar.appendChild(a);
+            chipEls.push({ el: a, target: document.querySelector(spec.id) });
+          });
+          body.appendChild(chipsBar);
+        }
+
+        /* 10. Thumb-zone Persistent Buy Bar */
+        var buyBar = document.createElement('div');
+        buyBar.className = 'mob-buy-bar';
+        buyBar.id = 'mobBuyBar';
+        buyBar.setAttribute('role', 'region');
+        buyBar.setAttribute('aria-label', 'Quick Order');
+
+        var priceText = '';
+        if (typeof STORE_DETAILS === 'object' && STORE_DETAILS && STORE_DETAILS.price && !/\[[^\]]+\]/.test(String(STORE_DETAILS.price).trim())) {
+          priceText = String(STORE_DETAILS.price).trim();
+        }
+
+        buyBar.innerHTML =
+          '<div class="mob-buy-bar__info">' +
+            '<span class="mob-buy-bar__title">ALVORA\u00AE Y3 \u00B7 25 gm</span>' +
+            (priceText ? '<span class="mob-buy-bar__price"></span>' : '') +
+          '</div>' +
+          '<a href="' + waUrl + '" data-store-href="whatsapp" target="_blank" rel="noopener noreferrer" class="btn btn-gold mob-buy-bar__cta" aria-label="Order ALVORA Y3 Cream on WhatsApp">Order on WhatsApp</a>';
+
+        if (priceText) {
+          var pEl = buyBar.querySelector('.mob-buy-bar__price');
+          if (pEl) pEl.textContent = priceText;
+        }
+        body.appendChild(buyBar);
+
+        /* 11. Visibility state for Buy Bar & Section Chips */
+        var heroInView = true;
+        var storeInView = false;
+        var footerInView = false;
+
+        var syncBars = function () {
+          var isMob = isMobileMq.matches;
+          var drawerOpen = mobileDrawer && mobileDrawer.classList.contains('is-open');
+          var lb = document.getElementById('baLightbox');
+          var lbOpen = lb && lb.classList.contains('is-open');
+
+          var showChips = isMob && !heroInView && !drawerOpen && !lbOpen && !!chipsBar;
+          var showBuyBar = isMob && !heroInView && !storeInView && !footerInView && !drawerOpen && !lbOpen;
+
+          body.classList.toggle('has-mob-chips', showChips);
+          body.classList.toggle('has-mob-buy-bar', showBuyBar);
+        };
+
+        if ('IntersectionObserver' in window) {
+          var storeEl = document.getElementById('where-to-buy');
+          var footerEl = document.querySelector('.site-footer');
+
+          var barIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.target === heroSection) heroInView = en.isIntersecting;
+              if (en.target === storeEl) storeInView = en.isIntersecting;
+              if (en.target === footerEl) footerInView = en.isIntersecting;
+            });
+            syncBars();
+          }, { threshold: 0.01 });
+
+          if (heroSection) barIo.observe(heroSection);
+          if (storeEl) barIo.observe(storeEl);
+          if (footerEl) barIo.observe(footerEl);
+
+          /* Benefit numerals glow gold when passing viewport centre */
+          if (!reduce) {
+            var benefitIo = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                en.target.classList.toggle('is-center-glow', en.isIntersecting);
+              });
+            }, { rootMargin: '-38% 0px -38% 0px', threshold: 0.01 });
+            document.querySelectorAll('.benefit-item').forEach(function (item) {
+              benefitIo.observe(item);
+            });
+          }
+        }
+
+        /* Active chip tracking on scroll + drawer/lightbox state observation */
+        var chipTick = false;
+        var updateActiveChip = function () {
+          if (chipTick || !chipEls.length) return;
+          chipTick = true;
+          raf(function () {
+            var mid = window.scrollY + 180;
+            var currentIdx = 0;
+            chipEls.forEach(function (item, i) {
+              if (item.target && item.target.offsetTop <= mid) currentIdx = i;
+            });
+            chipEls.forEach(function (item, i) {
+              var active = i === currentIdx;
+              item.el.classList.toggle('is-active', active);
+              if (active && chipsBar && body.classList.contains('has-mob-chips')) {
+                var chipRect = item.el.getBoundingClientRect();
+                var barRect = chipsBar.getBoundingClientRect();
+                if (chipRect.left < barRect.left || chipRect.right > barRect.right) {
+                  item.el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+                }
+              }
+            });
+            chipTick = false;
+          });
+        };
+        window.addEventListener('scroll', updateActiveChip, { passive: true });
+        window.addEventListener('resize', syncBars, { passive: true });
+
+        if ('MutationObserver' in window) {
+          var stateMo = new MutationObserver(syncBars);
+          if (mobileDrawer) stateMo.observe(mobileDrawer, { attributes: true, attributeFilter: ['class'] });
+          var baLb = document.getElementById('baLightbox');
+          if (baLb) stateMo.observe(baLb, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        /* 12. Subtle haptic-style micro-feedback on primary CTA taps */
+        document.addEventListener('click', function (e) {
+          var cta = e.target.closest('.btn-gold, .mob-buy-bar__cta');
+          if (!cta) return;
+          try {
+            if (navigator.vibrate) navigator.vibrate(8);
+          } catch (_) {}
+        }, { passive: true });
+      } catch (err) {
+        if (window.console) console.warn('Alvora mobile luxury layer skipped:', err);
+      }
+    })();
+  </script>
+
+  <script id="alvora-reels-js">
+    /* ==========================================================================
+       AS SEEN ON INSTAGRAM FEED GRID (additive only, JSON + 10-min cache + fallback)
+       ========================================================================== */
+    (function () {
+      'use strict';
+      try {
+        var FEED_JSON_URL = 'PASTE_BEHOLD_JSON_URL_HERE';
+        var FALLBACK_FEED = [
+          {
+            permalink: 'https://www.instagram.com/reel/De3ZjbvR2mz/',
+            mediaType: 'VIDEO',
+            thumbnailUrl: 'ig-1.jpg',
+            caption: 'ALVORA Y3 Cream daily skincare ritual on Instagram'
+          },
+          {
+            permalink: 'https://www.instagram.com/reel/DejZFtQpyj9/',
+            mediaType: 'VIDEO',
+            thumbnailUrl: 'ig-2.jpg',
+            caption: 'ALVORA Y3 Avocado Brightening & Pigmentation Cream reel'
+          },
+          {
+            permalink: 'https://www.instagram.com/reel/DgUxSSGM29r/',
+            mediaType: 'VIDEO',
+            thumbnailUrl: 'ig-3.jpg',
+            caption: 'Crafted by Nature. Perfected by Science. ALVORA Y3 Cream'
+          }
+        ];
+
+        var grid = document.getElementById('igGrid');
+        var loadMoreBtn = document.getElementById('igLoadMore');
+        var viewAllBtn = document.getElementById('igViewAll');
+        if (!grid) return;
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var CACHE_KEY = 'alvora_ig_feed_v1:' + FEED_JSON_URL;
+        var CACHE_TTL_MS = 10 * 60 * 1000;
+        var PAGE_SIZE = 9;
+
+        var allPosts = [];
+        var shownCount = 0;
+
+        var truncate = function (str, max) {
+          var s = String(str || '').replace(/\s+/g, ' ').trim();
+          if (!s) return '';
+          return s.length > max ? s.slice(0, max - 1).trimEnd() + '\u2026' : s;
+        };
+
+        var extractPosts = function (raw) {
+          var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.posts) ? raw.posts : []);
+          return list.map(function (p) {
+            if (!p || typeof p !== 'object') return null;
+            var link = p.permalink || '';
+            var img =
+              p.thumbnailUrl ||
+              (p.sizes && p.sizes.medium && p.sizes.medium.url) ||
+              (p.sizes && p.sizes.large && p.sizes.large.url) ||
+              p.mediaUrl ||
+              '';
+            if (!link || !img) return null;
+            return {
+              permalink: String(link),
+              mediaType: String(p.mediaType || 'IMAGE').toUpperCase(),
+              imageUrl: String(img),
+              caption: truncate(p.caption, 100) || 'ALVORA Premium Skincare on Instagram'
+            };
+          }).filter(Boolean);
+        };
+
+        var showSkeletons = function (count) {
+          grid.innerHTML = '';
+          for (var i = 0; i < count; i++) {
+            var sk = document.createElement('div');
+            sk.className = 'ig-skeleton';
+            sk.setAttribute('aria-hidden', 'true');
+            grid.appendChild(sk);
+          }
+        };
+
+        var createBadge = function (mediaType) {
+          if (mediaType !== 'VIDEO' && mediaType !== 'CAROUSEL_ALBUM') return null;
+          var badge = document.createElement('span');
+          badge.className = 'ig-tile__badge';
+          badge.setAttribute('aria-hidden', 'true');
+          if (mediaType === 'VIDEO') {
+            badge.innerHTML =
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="margin-left:1px;">' +
+                '<polygon points="6 4 20 12 6 20 6 4"></polygon>' +
+              '</svg>';
+          } else {
+            badge.innerHTML =
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+                '<rect x="3" y="7" width="13" height="13" rx="1.5"></rect>' +
+                '<path d="M8 4h11a1.5 1.5 0 0 1 1.5 1.5V16"></path>' +
+              '</svg>';
+          }
+          return badge;
+        };
+
+        var tileObserver = (!reduce && 'IntersectionObserver' in window)
+          ? new IntersectionObserver(function (entries, obs) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                  en.target.classList.add('is-visible');
+                  obs.unobserve(en.target);
+                }
+              });
+            }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' })
+          : null;
+
+        var updateButtons = function () {
+          var hasMore = shownCount < allPosts.length;
+          if (loadMoreBtn) loadMoreBtn.hidden = !hasMore;
+          if (viewAllBtn) viewAllBtn.hidden = hasMore;
+        };
+
+        var renderNextBatch = function () {
+          var nextEnd = Math.min(allPosts.length, shownCount + PAGE_SIZE);
+          for (var i = shownCount; i < nextEnd; i++) {
+            (function (post, index, batchOffset) {
+              var tile = document.createElement('a');
+              tile.className = 'ig-tile';
+              tile.href = post.permalink;
+              tile.target = '_blank';
+              tile.rel = 'noopener noreferrer';
+              tile.setAttribute('aria-label', 'Open Instagram post ' + (index + 1));
+              if (!reduce) {
+                tile.style.transitionDelay = (batchOffset * 80) + 'ms';
+              }
+
+              var img = document.createElement('img');
+              img.className = 'ig-tile__img';
+              img.src = post.imageUrl;
+              img.alt = post.caption;
+              img.width = 640;
+              img.height = 640;
+              img.loading = 'lazy';
+              img.decoding = 'async';
+
+              img.addEventListener('error', function () {
+                tile.hidden = true;
+                tile.style.display = 'none';
+              }, { once: true });
+
+              var overlay = document.createElement('span');
+              overlay.className = 'ig-tile__overlay';
+              overlay.setAttribute('aria-hidden', 'true');
+              overlay.innerHTML = '<span class="ig-tile__overlay-label">View on Instagram</span>';
+
+              tile.appendChild(img);
+              var badge = createBadge(post.mediaType);
+              if (badge) tile.appendChild(badge);
+              tile.appendChild(overlay);
+              grid.appendChild(tile);
+
+              if (tileObserver) {
+                tileObserver.observe(tile);
+              } else {
+                tile.classList.add('is-visible');
+              }
+            })(allPosts[i], i, i - shownCount);
+          }
+          shownCount = nextEnd;
+          updateButtons();
+        };
+
+        if (loadMoreBtn) {
+          loadMoreBtn.addEventListener('click', renderNextBatch);
+        }
+
+        var renderPosts = function (posts) {
+          grid.innerHTML = '';
+          allPosts = posts && posts.length ? posts : extractPosts(FALLBACK_FEED);
+          shownCount = 0;
+          renderNextBatch();
+        };
+
+        var readCache = function () {
+          try {
+            var raw = sessionStorage.getItem(CACHE_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed.ts !== 'number' || !Array.isArray(parsed.posts)) return null;
+            if ((Date.now() - parsed.ts) > CACHE_TTL_MS) return null;
+            return parsed.posts;
+          } catch (_) {
+            return null;
+          }
+        };
+
+        var writeCache = function (posts) {
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), posts: posts }));
+          } catch (_) {}
+        };
+
+        var isConfiguredUrl =
+          typeof FEED_JSON_URL === 'string' &&
+          /^https?:\/\//i.test(FEED_JSON_URL.trim()) &&
+          FEED_JSON_URL.indexOf('PASTE_BEHOLD_JSON_URL_HERE') === -1;
+
+        if (!isConfiguredUrl) {
+          renderPosts(extractPosts(FALLBACK_FEED));
+          return;
+        }
+
+        var cached = readCache();
+        if (cached && cached.length) {
+          renderPosts(cached);
+          return;
+        }
+
+        showSkeletons(6);
+
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timeoutId = setTimeout(function () {
+          if (controller) controller.abort();
+        }, 6000);
+
+        fetch(FEED_JSON_URL, controller ? { signal: controller.signal } : undefined)
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            clearTimeout(timeoutId);
+            var posts = extractPosts(data);
+            if (!posts.length) throw new Error('Empty feed');
+            writeCache(posts);
+            renderPosts(posts);
+          })
+          .catch(function () {
+            clearTimeout(timeoutId);
+            renderPosts(extractPosts(FALLBACK_FEED));
+          });
+      } catch (err) {
+        if (window.console) console.warn('Alvora Instagram feed skipped:', err);
       }
     })();
   </script>
