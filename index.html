@@ -4421,6 +4421,122 @@
       min-height: 48px;
     }
   </style>
+
+  <style id="alvora-perf-css">
+    /* ==========================================================================
+       MOBILE PERFORMANCE GUARD LAYER (additive only)
+       Scoped to touch / small screens so desktop appearance is untouched.
+       ========================================================================== */
+    @media (max-width: 959px), (hover: none), (pointer: coarse) {
+      /* A. Blur budget: max ONE backdrop-filter visible while scrolling */
+      .site-header.is-scrolled {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+      }
+
+      .mob-chips,
+      .mob-buy-bar,
+      .mobile-sticky-bar,
+      .upg-top,
+      .wa-float__label,
+      .ba-pill,
+      .ba-zoom-btn,
+      .store-map__pin-overlay,
+      .btn-outline {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(11, 13, 10, 0.94) !important;
+      }
+
+      .hero__actions .btn-outline {
+        background-color: transparent !important;
+      }
+
+      /* B. Calm always-on animations & remove static will-change */
+      .hero__bg-img {
+        animation: none !important;
+        will-change: auto !important;
+      }
+
+      .hero__title span {
+        animation: none !important;
+        background-size: 100% auto !important;
+      }
+
+      .upg-dust,
+      .upg-scroll-cue,
+      .mob-grain {
+        display: none !important;
+      }
+
+      .wa-float__btn::after {
+        animation-duration: 5s !important;
+      }
+
+      .skin-needs__floating-jar,
+      .skin-card__media img,
+      .showcase__stage,
+      .btn-gold,
+      .btn-outline,
+      .benefits__texture img,
+      .ba-before-wrap {
+        will-change: auto !important;
+      }
+
+      .ba-stage.is-dragging .ba-before-wrap {
+        will-change: clip-path !important;
+      }
+
+      .is-perf-paused,
+      .is-perf-paused::before,
+      .is-perf-paused::after,
+      .is-perf-paused svg {
+        animation-play-state: paused !important;
+      }
+
+      /* C. Suppress pointer-only layers on touch */
+      @media (hover: none), (pointer: coarse) {
+        .upg-halo,
+        .upg-spot-layer {
+          display: none !important;
+        }
+      }
+
+      /* D. Rendering cost & touch responsiveness */
+      .ingredients,
+      .skin-needs,
+      .results-ba,
+      .showcase,
+      .ritual,
+      .faq,
+      .store-locator,
+      #instagram,
+      .site-footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 800px;
+      }
+
+      .skin-card,
+      .ingredient-panel,
+      .ig-tile,
+      .ba-card {
+        contain: layout paint;
+      }
+
+      a,
+      button,
+      summary,
+      .btn,
+      .reel-card,
+      .ig-tile {
+        touch-action: manipulation;
+      }
+
+      body {
+        overscroll-behavior-y: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -7240,6 +7356,155 @@
           });
       } catch (err) {
         if (window.console) console.warn('Alvora Instagram feed skipped:', err);
+      }
+    })();
+  </script>
+
+  <script id="alvora-perf-js">
+    /* ==========================================================================
+       MOBILE PERFORMANCE GUARD (additive only)
+       ========================================================================== */
+    (function () {
+      'use strict';
+      try {
+        var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        var isSmall = window.matchMedia('(max-width: 959px)').matches;
+        var raf = window.requestAnimationFrame.bind(window);
+
+        /* B. Pause infinite animations when off-screen */
+        var animTargetsSelector = '.map-pin-ring, .map-pin-badge, .wa-float__btn, .ba-handle, .ig-skeleton';
+        if ((isTouch || isSmall) && 'IntersectionObserver' in window) {
+          var animIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              en.target.classList.toggle('is-perf-paused', !en.isIntersecting);
+            });
+          }, { rootMargin: '80px 0px' });
+
+          var observeAnimations = function (root) {
+            (root || document).querySelectorAll(animTargetsSelector).forEach(function (el) {
+              animIo.observe(el);
+            });
+          };
+          observeAnimations(document);
+
+          var igGrid = document.getElementById('igGrid');
+          if (igGrid && 'MutationObserver' in window) {
+            new MutationObserver(function () {
+              observeAnimations(igGrid);
+            }).observe(igGrid, { childList: true });
+          }
+        }
+
+        /* B2. Only apply will-change during active Before/After slider drag */
+        if (isTouch || isSmall) {
+          document.querySelectorAll('.ba-stage').forEach(function (stage) {
+            var handle = stage.querySelector('.ba-handle');
+            if (!handle) return;
+            handle.addEventListener('pointerdown', function () {
+              stage.classList.add('is-dragging');
+            }, { passive: true });
+            var endDrag = function () {
+              stage.classList.remove('is-dragging');
+            };
+            handle.addEventListener('pointerup', endDrag, { passive: true });
+            handle.addEventListener('pointercancel', endDrag, { passive: true });
+          });
+        }
+
+        /* C. Kill decorative scrub ScrollTriggers on touch devices & configure ScrollTrigger */
+        if (isTouch) {
+          var cleanTouchScrollTriggers = function () {
+            if (!window.ScrollTrigger) return;
+            try {
+              window.ScrollTrigger.config({ ignoreMobileResize: true });
+              if (typeof window.ScrollTrigger.normalizeScroll === 'function') {
+                window.ScrollTrigger.normalizeScroll(false);
+              }
+              window.ScrollTrigger.getAll().forEach(function (st) {
+                if (st && st.vars && st.vars.scrub !== undefined && st.vars.scrub !== false) {
+                  st.kill(true);
+                }
+              });
+            } catch (_) {}
+          };
+          if (document.readyState === 'complete') {
+            setTimeout(cleanTouchScrollTriggers, 80);
+          } else {
+            window.addEventListener('load', function () {
+              setTimeout(cleanTouchScrollTriggers, 80);
+            }, { once: true });
+          }
+        }
+
+        /* C2. Single rAF-throttled passive scroll coordinator with cached section bounds */
+        var sectionCache = [];
+        var buildSectionCache = function () {
+          var ids = ['#brand-story', '#ingredients', '#benefits', '#made-for-your-skin', '#before-after', '#product-showcase', '#instagram', '#how-to-use', '#faq', '#where-to-buy'];
+          sectionCache = ids.map(function (sel) {
+            var el = document.querySelector(sel);
+            if (!el) return null;
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            return { id: sel, top: top, bottom: top + el.offsetHeight };
+          }).filter(Boolean);
+        };
+
+        var coordTick = false;
+        var onPerfScroll = function () {
+          if (coordTick) return;
+          coordTick = true;
+          raf(function () {
+            // Expose cached active section id without extra layout reads during scroll
+            var mid = window.scrollY + 200;
+            for (var i = 0; i < sectionCache.length; i++) {
+              if (mid >= sectionCache[i].top && mid < sectionCache[i].bottom) {
+                document.documentElement.setAttribute('data-perf-section', sectionCache[i].id);
+                break;
+              }
+            }
+            coordTick = false;
+          });
+        };
+
+        if (document.readyState === 'complete') buildSectionCache();
+        else window.addEventListener('load', buildSectionCache, { once: true });
+        window.addEventListener('resize', buildSectionCache, { passive: true });
+        window.addEventListener('scroll', onPerfScroll, { passive: true });
+
+        /* D. Ensure all below-the-fold images use lazy + async decoding */
+        document.querySelectorAll('img').forEach(function (img) {
+          if (img.closest('.hero')) return;
+          if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+          if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+        });
+
+        /* E. Optional ?perf=1 diagnostic mode (long tasks + FPS drops < 45) */
+        if (/[?&]perf=1(?:&|$)/.test(window.location.search)) {
+          if ('PerformanceObserver' in window) {
+            try {
+              var po = new PerformanceObserver(function (list) {
+                list.getEntries().forEach(function (entry) {
+                  console.warn('[ALVORA perf] Long task:', Math.round(entry.duration) + 'ms', entry);
+                });
+              });
+              po.observe({ type: 'longtask', buffered: true });
+            } catch (_) {}
+          }
+          var lastTs = performance.now();
+          var fpsProbe = function (now) {
+            var dt = now - lastTs;
+            lastTs = now;
+            if (dt > 0) {
+              var fps = 1000 / dt;
+              if (fps < 45) {
+                console.warn('[ALVORA perf] FPS drop:', Math.round(fps) + 'fps (' + Math.round(dt) + 'ms)');
+              }
+            }
+            raf(fpsProbe);
+          };
+          raf(fpsProbe);
+        }
+      } catch (err) {
+        if (window.console) console.warn('Alvora perf guard skipped:', err);
       }
     })();
   </script>
